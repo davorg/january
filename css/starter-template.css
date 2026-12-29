@@ -81,6 +81,7 @@ main.container {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  width: 100%;
 }
 
 .tracker__title-input {
@@ -92,7 +93,16 @@ main.container {
   border: 1px solid var(--card-border);
   border-radius: 6px;
   color: var(--text);
-  min-width: 300px;
+  width: min(300px, 100%);
+  min-width: 0;
+  flex: 0 1 300px;
+}
+
+@media (max-width: 480px) {
+  .tracker__title-input {
+    font-size: 1.15rem;
+    flex: 1 1 auto;
+  }
 }
 
 .tracker__title-input:focus {
