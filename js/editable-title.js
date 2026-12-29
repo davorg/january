@@ -1,6 +1,12 @@
 const STORAGE_KEY = 'custom-tracker-title';
 const DEFAULT_TITLE = "Dave's Dry January Tracker";
 
+function getSavedTitle(fallbackTitle) {
+  const savedTitle = localStorage.getItem(STORAGE_KEY);
+  const trimmedTitle = savedTitle?.trim();
+  return trimmedTitle || fallbackTitle;
+}
+
 function initEditableTitle() {
   const titleElement = document.getElementById('tracker-title');
   if (!titleElement) return;
@@ -10,9 +16,7 @@ function initEditableTitle() {
   textSpan.className = 'tracker__title-text';
   
   // Load custom title from localStorage
-  const savedTitle = localStorage.getItem(STORAGE_KEY);
-  const trimmedTitle = savedTitle?.trim();
-  textSpan.textContent = trimmedTitle || titleElement.textContent;
+  textSpan.textContent = getSavedTitle(titleElement.textContent);
   
   // Clear and rebuild the title element
   titleElement.textContent = '';
@@ -109,15 +113,15 @@ function enterEditMode(titleElement, textSpan) {
 
 function saveTitle(newTitle, titleElement, textSpan, editContainer) {
   // If empty or whitespace only, revert to default
+  const finalTitle = newTitle || DEFAULT_TITLE;
   if (!newTitle) {
-    newTitle = DEFAULT_TITLE;
     localStorage.removeItem(STORAGE_KEY);
   } else {
-    localStorage.setItem(STORAGE_KEY, newTitle);
+    localStorage.setItem(STORAGE_KEY, finalTitle);
   }
 
   // Update title text in the span
-  textSpan.textContent = newTitle;
+  textSpan.textContent = finalTitle;
 
   // Exit edit mode
   exitEditMode(titleElement, editContainer);
